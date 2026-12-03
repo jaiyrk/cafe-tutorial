@@ -1,6 +1,6 @@
 # My Unit 5 Prototype
 
-**Student:** (your name)  **Candidate no.:** (number)
+**Student:** Oliver C.  **Candidate no.:** 745480
 **Project:** (name of your system)
 
 ## How to run this project
