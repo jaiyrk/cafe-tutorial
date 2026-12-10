@@ -1,10 +1,25 @@
 <?php
-// seed.php
-// Run from the project folder:  php database/seed.php
-//
-// This script should:
-//   1. build the database from schema.sql
-//   2. insert your realistic test data (the record counts and named edge cases in your Prototype brief)
-//
-// Anyone who has your project should be able to run this one command and get a working database.
-// Use made-up people only. Never put real names, emails or addresses in your data.
+
+require __DIR__ . '/../src/db.php';
+
+$db = getDb();
+$db->exec(file_get_contents(__DIR__ . '/schema.sql'));
+
+$insert = $db->prepare('INSERT INTO drinks (name, description, price, stock) VALUES (?, ?, ?, ?)');
+
+$drinks = [
+    ['Flat white',     'Double shot, silky milk.',        3.20, 12],
+    ['Mocha',          'Espresso with chocolate.',        3.80,  8],
+    ['Chai latte',     'Spiced tea with steamed milk.',   3.50,  6],
+    ['Espresso',       'Strong and short.',               2.20, 20],
+    ['Cappuccino',     'Equal parts espresso, milk and foam.', 3.40, 9],
+    ['Hot chocolate',  'Rich chocolate with whipped cream.',   3.00, 0],
+    ['Green tea',      'Light and fresh.',                2.10, 30],
+    ['Iced caramel oat latte with an extra shot and vanilla', 'A long name on purpose: does it fit your card?', 4.90, 3],
+];
+
+foreach ($drinks as $d) {
+    $insert->execute($d);
+}
+
+echo 'Loaded ' . count($drinks) . " drinks.\n";

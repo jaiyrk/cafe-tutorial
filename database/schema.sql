@@ -1,4 +1,9 @@
--- schema.sql
--- Your CREATE TABLE statements go here, one per table from your Design.
--- Use the names, data types and keys from your data structure tables.
--- Write it so it can be run again from scratch (think about what happens if the table already exists).
+DROP TABLE IF EXISTS drinks;
+
+CREATE TABLE drinks (
+    id  INTEGER     PRIMARY KEY     AUTOINCREMENT,
+    name    TEXT    NOT NULL,
+    description     TEXT,
+    price   REAL    NOT NULL,
+    stock   INTEGER NOT NULL DEFAULT 0
+);
